@@ -1,11 +1,14 @@
 package com.example.tweetsy.utils
 
+sealed class Routes(val route: String) {
 
+    object Splash : Routes("splash")
 
-sealed class Routes(val routes: String) {
-    object HomeScreen : Routes("HomeScreen")
-    object SplashScreen : Routes("SplashScreen")
-    object ExploreScreen : Routes("ExploreScreen")
-    object TweetDetailScreen : Routes("TweetDetailScreem")
+    object Home : Routes("home")
 
+    object Explore : Routes("explore")
+
+    object TweetDetail : Routes("tweet_detail/{tweetId}") {
+        fun createRoute(tweetId: String) = "tweet_detail/$tweetId"
+    }
 }

@@ -11,11 +11,20 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class TweetsViewModel @Inject constructor(private val tweetsRepo: TweetsRepo) : ViewModel(){
+
     val tweets : StateFlow<List<Tweet>>
         get() = tweetsRepo.tweets
     init {
         viewModelScope.launch {
             tweetsRepo.getTweets("android")
+        }
+    }
+    private var currentCategory: String? = null
+    fun getTweets(category: String) {
+        if (category == currentCategory) return
+        currentCategory = category
+        viewModelScope.launch {
+            tweetsRepo.getTweets(category)
         }
     }
 }

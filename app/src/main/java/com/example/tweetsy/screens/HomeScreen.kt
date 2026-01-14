@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tweetsy.R
@@ -33,8 +32,7 @@ import com.example.tweetsy.ui.theme.dmSerifDisplayTextStyle
 import com.example.tweetsy.ui.theme.poppinsTextStyle
 
 @Composable
-fun HomeScreen(navigateToExploreScreen: @Composable ()-> Unit) {
-    val verticalScroll = rememberScrollState()
+fun HomeScreen(navigateToExploreScreen: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.background,
         modifier = Modifier.fillMaxSize()
@@ -43,10 +41,10 @@ fun HomeScreen(navigateToExploreScreen: @Composable ()-> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(12.dp)
-                .verticalScroll(verticalScroll),
+                .verticalScroll(rememberScrollState()),
 
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+            verticalArrangement = Arrangement.Top,
         ) {
 
             Image(
@@ -55,7 +53,7 @@ fun HomeScreen(navigateToExploreScreen: @Composable ()-> Unit) {
                 modifier = Modifier
                     .heightIn(240.dp)
                     .fillMaxWidth(.75f)
-                    .background(Color.Black),
+                    .background(Color.Transparent),
                 contentScale = ContentScale.Fit,
             )
             Spacer(modifier = Modifier.heightIn(24.dp))
@@ -66,7 +64,7 @@ fun HomeScreen(navigateToExploreScreen: @Composable ()-> Unit) {
             )
             Spacer(modifier = Modifier.heightIn(24.dp))
             Text(
-                text = LoremIpsum(20).values.first(),
+                text = "Discover inspiring quotes from developers across tech — Android, Web, AI, and more.",
                 style = poppinsTextStyle,
                 textAlign = TextAlign.Center,
                 fontSize = 12.sp,
@@ -78,9 +76,7 @@ fun HomeScreen(navigateToExploreScreen: @Composable ()-> Unit) {
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.onSurface)
                     .padding(6.dp)
-                    .clickable(
-                        onClick = {navigateToExploreScreen}
-                    ),
+                    .clickable { navigateToExploreScreen() },
             ) {
                 Text(
                     "Inspire me",
