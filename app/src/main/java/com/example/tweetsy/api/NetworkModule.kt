@@ -23,6 +23,7 @@ class NetworkModule {
     }
 
     @Provides
+    @Singleton
     fun provideTweetsyAPI(retrofit: Retrofit) : TweetsyApi{
         return retrofit.create(TweetsyApi::class.java)
     }

@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.tweetsy.screens.*
 import com.example.tweetsy.utils.Routes
 import com.example.tweetsy.viewModel.CategoryViewModel
+import com.example.tweetsy.viewModel.TweetDetailViewModel
 import com.example.tweetsy.viewModel.TweetsViewModel
 
 @Composable
@@ -40,13 +41,11 @@ fun App() {
 
         composable(Routes.Explore.route) {
 
-            val categoryViewModel: CategoryViewModel = hiltViewModel()
             val tweetsViewModel: TweetsViewModel = hiltViewModel()
 
             ExploreScreen(
-                categoryViewModel = categoryViewModel,
                 tweetsViewModel = tweetsViewModel,
-                onTweetClick = { tweetId ->
+                onNavigateToDetail = { tweetId ->
                     navController.navigate(
                         Routes.TweetDetail.createRoute(tweetId)
                     )
@@ -56,12 +55,11 @@ fun App() {
 
         composable(
             route = Routes.TweetDetail.route
-        ) { backStackEntry ->
-
-            val tweetId = backStackEntry.arguments?.getString("tweetId") ?: ""
+        ) {
+            val detailViewModel: TweetDetailViewModel = hiltViewModel()
 
             TweetDetailScreen(
-                tweetId = tweetId,
+                viewModel = detailViewModel,
                 onBack = { navController.popBackStack() }
             )
         }

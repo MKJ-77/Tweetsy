@@ -6,8 +6,4 @@ import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Singleton
 
 @HiltAndroidApp()
-class Tweetsy : Application() {
-
-
-
-}
+class Tweetsy : Application() {}

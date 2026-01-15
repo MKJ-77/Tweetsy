@@ -56,6 +56,7 @@ dependencies {
 
     // Hilt core
     implementation("com.google.dagger:hilt-android:2.57.2")
+    implementation(libs.androidx.material3)
     kapt("com.google.dagger:hilt-compiler:2.57.2")
 
     // Hilt ViewModel (for @HiltViewModel)

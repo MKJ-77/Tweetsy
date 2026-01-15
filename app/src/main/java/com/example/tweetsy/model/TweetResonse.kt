@@ -1,5 +1,7 @@
 package com.example.tweetsy.model
 
 data class TweetResponse(
-    val record: List<Tweet>? = null
+    val text: String,
+    val author: String,
+    val category: String
 )
